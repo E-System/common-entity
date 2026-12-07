@@ -14,5 +14,6 @@ class TypedValueSpec extends Specification {
         then:
         item.type == ValueTypeCode.STRING
         item.value == 'Hello'
+        item.toString().contains("type='STRING'")
     }
 }

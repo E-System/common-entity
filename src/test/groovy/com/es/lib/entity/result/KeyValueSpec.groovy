@@ -23,5 +23,12 @@ class KeyValueSpec extends Specification {
         def res = item.propertyRow
         then:
         res == 'key=value'
+        item.toString().contains("key='key'")
+
+        when:
+        def empty = new KeyValue()
+        then:
+        empty.key == null
+        empty.value == null
     }
 }

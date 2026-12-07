@@ -1,5 +1,6 @@
 package com.es.lib.entity.iface.security
 
+import com.es.lib.entity.iface.security.code.ISecurityAction
 import spock.lang.Specification
 
 /**
@@ -24,5 +25,19 @@ class PermissionRowSpec extends Specification {
         where:
         pr1                            | pr2
         new PermissionRow(1, "T", "A") | new PermissionRow(1, "T", "A")
+    }
+
+    def "Constructors and getKey"() {
+        given:
+        def pr = new PermissionRow(1, "Target", "Action")
+        def copy = new PermissionRow(pr)
+        def empty = new PermissionRow()
+
+        expect:
+        copy == pr
+        copy.key == ISecurityAction.join("Target", "Action")
+        empty.idRole == null
+        empty.target == null
+        empty.action == null
     }
 }

@@ -45,7 +45,7 @@ public class LocalizedJson extends HashMap<String, HashMap<String, String>> {
             return;
         }
         for (String field : fields) {
-            HashMap<String, String> locs = putIfAbsent(field, new HashMap<>());
+            HashMap<String, String> locs = computeIfAbsent(field, k -> new HashMap<>());
             if (locales == null || locales.isEmpty()) {
                 continue;
             }

@@ -99,4 +99,71 @@ class LocalizedJsonSpec extends Specification {
         then:
         loc.isAnyAvailable('title')
     }
+
+    def "Constructors and edge cases"() {
+        given:
+        def l1 = new LocalizedJson(10)
+        def l2 = new LocalizedJson(10, 0.75f)
+        def l3 = new LocalizedJson(["title", "desc"])
+        def l4 = new LocalizedJson(["title"], ["ru_RU", "en_US"])
+        def l5 = new LocalizedJson(l4)
+
+        expect:
+        l1.isEmpty()
+        l2.isEmpty()
+        l3.containsKey("title")
+        l4.containsKey("title")
+        l4.getValue("title", "ru_RU") == null
+        l5.containsKey("title")
+
+        when:
+        l4.cleanEmpty()
+        then:
+        l4.isEmpty()
+
+        when:
+        def mixed = new LocalizedJson()
+        mixed['f1'] = null
+        mixed['f2'] = ['ru': 'ruVal', 'en': null]
+        mixed.cleanEmpty()
+        then:
+        !mixed.containsKey('f1')
+        mixed.containsKey('f2')
+        mixed['f2']['ru'] == 'ruVal'
+        !mixed['f2'].containsKey('en')
+
+        when:
+        mixed.putIfAbsent(null)
+        then:
+        noExceptionThrown()
+        !mixed.isAnyAvailable("non_existent")
+
+        when:
+        def userType = new LocalizedJsonUserType()
+        then:
+        userType.returnedClass() == LocalizedJson
+    }
+
+    def "ILocalizedAttributes tests"() {
+        given:
+        Map<String, String> attrs = ["name": "Default Name"]
+        def loc = new LocalizedJson()
+        loc.setValue(ILocalizedAttributes.ATTRIBUTES_PREFIX + "name", "ru", "Имя")
+
+        def owner = new ILocalizedAttributes() {
+            LocalizedJson jsonLoc = loc
+            @Override LocalizedJson getLocalization() { jsonLoc }
+            @Override Map<String, String> getAttributes() { attrs }
+            @Override void setAttributes(Map<String, String> attributes) { attrs = attributes }
+        }
+
+        expect:
+        owner.getAttributesValue("name", "ru") == "Имя"
+        owner.getAttributesValue("name", "en") == "Default Name"
+
+        when:
+        owner.jsonLoc = null
+        then:
+        owner.getAttributesValue("name", "ru") == "Default Name"
+    }
 }

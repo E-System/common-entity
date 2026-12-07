@@ -60,7 +60,7 @@ public class IntegerPrimitiveArrayType extends CommonArrayType {
 
     @Override
     public void setObject(PreparedStatement ps, Object value, int index) throws SQLException {
-        if (value == null || ((Collection) value).isEmpty()) {
+        if (value == null || ((int[]) value).length == 0) {
             ps.setNull(index, Types.ARRAY);
             return;
         }

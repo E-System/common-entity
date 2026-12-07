@@ -58,7 +58,7 @@ public class Thumb {
         } else {
             if (w == null) {
                 w = h;
-            } else {
+            } else if (h == null) {
                 h = w;
             }
         }

@@ -18,10 +18,7 @@ package com.es.lib.entity.condition.v2;
 
 import lombok.Getter;
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -34,13 +31,17 @@ public class QConditions {
     private Collection<QCondition> conditions;
 
     public QConditions() {
+        this.conditions = new ArrayList<>();
     }
 
     public QConditions(QCondition... conditions) {
-        this.conditions = Arrays.asList(conditions);
+        this.conditions = new ArrayList<>(Arrays.asList(conditions));
     }
 
     public QConditions add(QCondition... conditions) {
+        if (this.conditions == null) {
+            this.conditions = new ArrayList<>();
+        }
         this.conditions.addAll(Arrays.asList(conditions));
         return this;
     }
@@ -80,6 +81,9 @@ public class QConditions {
 
     public Map<String, Object> getParameters() {
         Map<String, Object> result = new HashMap<>();
+        if (isEmpty()) {
+            return result;
+        }
         for (QCondition condition : getConditions()) {
             IQStatement statement = condition.getStatement();
             if (statement != null && !statement.isEmpty()) {

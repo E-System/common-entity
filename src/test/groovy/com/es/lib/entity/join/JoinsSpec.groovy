@@ -138,4 +138,16 @@ class JoinsSpec extends Specification {
         then:
         joins.format(false) == " join a1.a1 b1 join a2.a2 b2 right join a3.a3 b3 right join a4.a4 b4 left join a5.a5 b5 left join a6.a6 b6"
     }
+
+    def "Join getters and toString"() {
+        given:
+        def join = new Join(JoinType.INNER, true, "user.profile", "p")
+
+        expect:
+        join.joinType == JoinType.INNER
+        join.isFetch()
+        join.path == "user.profile"
+        join.alias == "p"
+        join.toString().contains("path='user.profile'")
+    }
 }

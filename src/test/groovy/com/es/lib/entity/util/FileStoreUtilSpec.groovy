@@ -15,13 +15,34 @@
  */
 package com.es.lib.entity.util
 
+import com.es.lib.entity.iface.file.IFileStore
+import com.es.lib.entity.model.file.FileParts
+import com.es.lib.entity.model.file.FileStoreMode
+import com.es.lib.entity.model.file.TemporaryFileStore
 import spock.lang.Specification
+import spock.lang.TempDir
 
 /**
  * @author Zuzoev Dmitry - zuzoev.d@ext-system.com
  * @since 17.03.2018
  */
 class FileStoreUtilSpec extends Specification {
+
+    @TempDir
+    File tempDir
+
+    static class DummyFileStore implements IFileStore {
+        String filePath
+        String fileName
+        String fileExt
+        long crc32
+        long size
+        String mime
+        Map<String, String> attributes = [:]
+        boolean deleted
+        Long id
+        String getFullName() { fileName + "." + fileExt }
+    }
 
     def "IsMime"() {
         expect:
@@ -79,6 +100,104 @@ class FileStoreUtilSpec extends Specification {
         result != null
         result.fileName == 'asd'
         result.ext == ''
+    }
+
+    def "TemporaryFileStore and FileStoreUtil file operations"() {
+        given:
+        String basePath = tempDir.absolutePath
+        byte[] testData = "Hello Common Entity File Store".bytes
+
+        when: "createTemporary from bytes"
+        def tempFile = FileStoreUtil.createTemporary(basePath, testData, "txt", FileStoreMode.TEMPORARY, "testScope", null)
+
+        then:
+        tempFile != null
+        tempFile.file.exists()
+        tempFile.file.length() == testData.length
+        tempFile.ext == "txt"
+        tempFile.mode == FileStoreMode.TEMPORARY
+        tempFile.fullName.endsWith(".txt")
+        tempFile.getModeRelativePath() != null
+        !tempFile.isImage()
+        tempFile.base64Path != null
+        tempFile.toString().contains("path=")
+
+        when: "toStore from TemporaryFileStore"
+        def stored = FileStoreUtil.toStore(basePath, "permScope", tempFile, { new DummyFileStore() }, null)
+
+        then:
+        stored != null
+        new File(basePath, stored.filePath).exists()
+        stored.fileName == tempFile.baseName
+        stored.fileExt == tempFile.ext
+
+        when: "copyInStore"
+        def copied = FileStoreUtil.copyInStore(basePath, "copiedScope", stored, { new DummyFileStore() }, null)
+
+        then:
+        copied != null
+        new File(basePath, copied.filePath).exists()
+        copied.fileName == stored.fileName
+
+        when: "toStore from byte[]"
+        def directStored = FileStoreUtil.toStore(basePath, "directScope", 100L, testData.length, "direct", "txt", "text/plain", testData, { new DummyFileStore() }, null)
+
+        then:
+        directStored != null
+        new File(basePath, directStored.filePath).exists()
+        directStored.fileName == "direct"
+
+        when: "fromStore"
+        def decoded = FileStoreUtil.fromStore(tempFile.base64Path, { new DummyFileStore() })
+
+        then:
+        decoded.filePath == tempFile.path
+
+        when: "copyContent"
+        def baos = new ByteArrayOutputStream()
+        FileStoreUtil.copyContent(new File(basePath, directStored.filePath), baos)
+
+        then:
+        baos.toByteArray() == testData
+    }
+
+    def "createTemporary from Path, InputStream, and moveTo"() {
+        given:
+        String basePath = tempDir.absolutePath
+        File srcFile = new File(tempDir, "source.txt")
+        srcFile.text = "Sample stream content"
+
+        when: "createTemporary from Path"
+        def fromPath = FileStoreUtil.createTemporary(basePath, srcFile.toPath(), FileStoreMode.TEMPORARY, "scope1", null)
+
+        then:
+        fromPath != null
+        fromPath.file.exists()
+
+        when: "createTemporary from InputStream"
+        def fromStream = FileStoreUtil.createTemporary(basePath, new ByteArrayInputStream("Stream data".bytes), "txt", 11L, FileStoreMode.TEMPORARY, "scope2", null)
+
+        then:
+        fromStream != null
+        fromStream.size == 11L
+
+        when: "moveTo with deleteOriginal = true"
+        File orig = fromPath.file
+        def moved = FileStoreUtil.moveTo(fromPath, basePath, FileStoreMode.PERSISTENT, "movedScope", true)
+
+        then:
+        new File(moved.fullPath).exists()
+        !orig.exists()
+
+        when: "createTemporary null handling"
+        def nullRes1 = FileStoreUtil.createTemporary(basePath, (byte[]) null, "txt", FileStoreMode.TEMPORARY, "s", null)
+        def nullRes2 = FileStoreUtil.createTemporary(basePath, (InputStream) null, "txt", 0L, FileStoreMode.TEMPORARY, "s", null)
+        def nullRes3 = FileStoreUtil.createTemporary(basePath, (java.nio.file.Path) null, FileStoreMode.TEMPORARY, "s", null)
+
+        then:
+        nullRes1 == null
+        nullRes2 == null
+        nullRes3 == null
     }
 
 }
