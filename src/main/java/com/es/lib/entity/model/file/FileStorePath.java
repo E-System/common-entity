@@ -16,39 +16,25 @@
 
 package com.es.lib.entity.model.file;
 
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.ToString;
+
 /**
  * File store path data
  *
  * @author Zuzoev Dmitry - zuzoev.d@ext-system.com
  * @since 17.03.18
  */
+@Getter
+@ToString
+@RequiredArgsConstructor
 public class FileStorePath {
 
-    private String basePath;
-    private String path;
-
-    public FileStorePath(String basePath, String path) {
-        this.basePath = basePath;
-        this.path = path;
-    }
-
-    public String getBasePath() {
-        return basePath;
-    }
-
-    public String getPath() {
-        return path;
-    }
+    private final String basePath;
+    private final String path;
 
     public String getFullPath() {
         return basePath + path;
-    }
-
-    @Override
-    public String toString() {
-        return "FileStorePath{" +
-               "basePath='" + basePath + '\'' +
-               ", path='" + path + '\'' +
-               '}';
     }
 }

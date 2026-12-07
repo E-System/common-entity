@@ -15,29 +15,15 @@
  */
 package com.es.lib.entity.model.file;
 
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.ToString;
+
+@Getter
+@ToString
+@RequiredArgsConstructor
 public class FileParts {
 
-    private String fileName;
-    private String ext;
-
-    public FileParts(String fileName, String ext) {
-        this.fileName = fileName;
-        this.ext = ext;
-    }
-
-    public String getFileName() {
-        return fileName;
-    }
-
-    public String getExt() {
-        return ext;
-    }
-
-    @Override
-    public String toString() {
-        return "FileParts{" +
-               "fileName='" + fileName + '\'' +
-               ", ext='" + ext + '\'' +
-               '}';
-    }
+    private final String fileName;
+    private final String ext;
 }

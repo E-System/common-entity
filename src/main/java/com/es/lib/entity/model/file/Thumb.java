@@ -15,7 +15,9 @@
  */
 package com.es.lib.entity.model.file;
 
-import org.apache.commons.lang3.math.NumberUtils;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.ToString;
 
 import java.util.Map;
 
@@ -25,29 +27,19 @@ import java.util.Map;
  * @author Zuzoev Dmitry - zuzoev.d@ext-system.com
  * @since 17.03.18
  */
+@Getter
+@ToString
+@RequiredArgsConstructor
 public class Thumb {
 
     public static final int DEFAULT_WIDTH = 128;
     public static final int DEFAULT_HEIGHT = 128;
 
-    private int width;
-    private int height;
+    private final int width;
+    private final int height;
 
     public Thumb() {
         this(DEFAULT_WIDTH, DEFAULT_HEIGHT);
-    }
-
-    public Thumb(int width, int height) {
-        this.width = width;
-        this.height = height;
-    }
-
-    public int getWidth() {
-        return width;
-    }
-
-    public int getHeight() {
-        return height;
     }
 
     public boolean isDefaultSize() {
@@ -90,13 +82,5 @@ public class Thumb {
         } catch (NumberFormatException var3) {
             return null;
         }
-    }
-
-    @Override
-    public String toString() {
-        return "Thumb{" +
-               "width=" + width +
-               ", height=" + height +
-               '}';
     }
 }

@@ -15,23 +15,18 @@
  */
 package com.es.lib.entity.model.file.output;
 
+import lombok.Getter;
+
+@Getter
 public class OutputByteData extends OutputData {
 
-    private String contentType;
-    private byte[] bytes;
+    private final String contentType;
+    private final byte[] bytes;
 
     public OutputByteData(String fileName, String contentType, byte[] bytes) {
         super(fileName);
         this.contentType = contentType;
         this.bytes = bytes;
-    }
-
-    public String getContentType() {
-        return contentType;
-    }
-
-    public byte[] getBytes() {
-        return bytes;
     }
 
     @Override

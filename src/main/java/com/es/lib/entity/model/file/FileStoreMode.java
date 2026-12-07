@@ -1,8 +1,14 @@
 package com.es.lib.entity.model.file;
 
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+
 /**
  * Path type
  */
+@Getter
+@RequiredArgsConstructor(access = AccessLevel.PACKAGE)
 public enum FileStoreMode {
     /**
      * For stored files
@@ -17,13 +23,5 @@ public enum FileStoreMode {
      */
     SYSTEM("system");
 
-    private String prefix;
-
-    FileStoreMode(String prefix) {
-        this.prefix = prefix;
-    }
-
-    public String getPrefix() {
-        return prefix;
-    }
+    private final String prefix;
 }

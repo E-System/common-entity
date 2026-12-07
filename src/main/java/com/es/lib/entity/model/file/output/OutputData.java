@@ -15,19 +15,18 @@
  */
 package com.es.lib.entity.model.file.output;
 
+import lombok.Getter;
+
 import java.io.File;
 import java.io.InputStream;
 
+@Getter
 public abstract class OutputData {
 
-    private String fileName;
+    private final String fileName;
 
     public OutputData(String fileName) {
         this.fileName = fileName;
-    }
-
-    public String getFileName() {
-        return fileName;
     }
 
     public boolean isStream() {

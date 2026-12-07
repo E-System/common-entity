@@ -15,43 +15,17 @@
  */
 package com.es.lib.entity.model.file;
 
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.ToString;
+
+@Getter
+@ToString
+@RequiredArgsConstructor
 public class FileStoreData {
 
-    private byte[] bytes;
-    private String fileName;
-    private String ext;
-    private String mime;
-
-    public FileStoreData(byte[] bytes, String fileName, String ext, String mime) {
-        this.bytes = bytes;
-        this.fileName = fileName;
-        this.ext = ext;
-        this.mime = mime;
-    }
-
-    public byte[] getBytes() {
-        return bytes;
-    }
-
-    public String getFileName() {
-        return fileName;
-    }
-
-    public String getExt() {
-        return ext;
-    }
-
-    public String getMime() {
-        return mime;
-    }
-
-    @Override
-    public String toString() {
-        return "FileStoreData{" +
-               "bytes=" + bytes +
-               ", fileName='" + fileName + '\'' +
-               ", ext='" + ext + '\'' +
-               ", mime='" + mime + '\'' +
-               '}';
-    }
+    private final byte[] bytes;
+    private final String fileName;
+    private final String ext;
+    private final String mime;
 }

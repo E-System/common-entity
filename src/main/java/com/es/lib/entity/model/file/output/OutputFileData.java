@@ -22,13 +22,12 @@ import java.io.File;
 @Getter
 public class OutputFileData extends OutputData {
 
-    private String relativePath;
-    private File file;
+    private final String relativePath;
+    private final File file;
 
     @Deprecated
     public OutputFileData(String fileName, File file) {
-        super(fileName);
-        this.file = file;
+        this(fileName, null, file);
     }
 
     public OutputFileData(String fileName, String relativePath, File file) {

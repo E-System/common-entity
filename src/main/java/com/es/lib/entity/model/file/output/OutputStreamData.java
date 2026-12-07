@@ -15,25 +15,20 @@
  */
 package com.es.lib.entity.model.file.output;
 
+import lombok.Getter;
+
 import java.io.InputStream;
 
+@Getter
 public class OutputStreamData extends OutputData {
 
-    private String contentType;
-    private InputStream stream;
+    private final String contentType;
+    private final InputStream stream;
 
     public OutputStreamData(String fileName, String contentType, InputStream stream) {
         super(fileName);
         this.contentType = contentType;
         this.stream = stream;
-    }
-
-    public String getContentType() {
-        return contentType;
-    }
-
-    public InputStream getStream() {
-        return stream;
     }
 
     @Override

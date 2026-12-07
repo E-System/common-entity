@@ -32,18 +32,18 @@ import java.util.Base64;
 @ToString
 public class TemporaryFileStore {
 
-    private File file;
+    private final File file;
 
-    private String path;
-    private String baseName;
-    private String ext;
+    private final String path;
+    private final String baseName;
+    private final String ext;
 
-    private long size;
-    private String mime;
-    private long crc32;
-    private FileStoreMode mode;
+    private final long size;
+    private final String mime;
+    private final long crc32;
+    private final FileStoreMode mode;
 
-    private String base64Path;
+    private final String base64Path;
 
     public TemporaryFileStore(File file, String path, String baseName, String ext, long size, String mime, long crc32) {
         this(file, path, baseName, ext, size, mime, crc32, FileStoreMode.TEMPORARY);
